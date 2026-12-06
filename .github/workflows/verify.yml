@@ -16,4 +16,4 @@ jobs:
       - run: |
           python3 -m http.server 8000 &
           for i in {1..20}; do curl -fsS http://localhost:8000/intelligence.html >/dev/null && break; sleep 1; done
-          npx playwright test tests/browser.spec.js
+          npx playwright test tests/browser.spec.js tests/assistant.spec.js
