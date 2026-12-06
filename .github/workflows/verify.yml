@@ -10,3 +10,8 @@ jobs:
           node-version: '22'
       - run: node tests/analytics.test.js
       - run: node tests/integrations.test.js
+      - run: npm install --no-save @playwright/test@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8000 &
+          npx playwright test tests/browser.spec.js
