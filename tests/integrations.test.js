@@ -1,0 +1,11 @@
+const assert=require('node:assert/strict');
+const {extract}=require('../journal');
+const {decode}=require('../devices');
+assert.deepEqual(extract('slept 7 hours, pain 4/10'),{sleep:7,pain:4});
+assert.deepEqual(extract('نمت ٧ ساعات، ألم ٤/١٠'),{sleep:7,pain:4});
+assert.deepEqual(extract('slept 30 hours, pain 12/10'),{});
+assert.deepEqual(extract('no numeric observations'),{});
+assert.equal(decode(new DataView(Uint8Array.of(0,72).buffer)),72);
+assert.equal(decode(new DataView(Uint8Array.of(1,44,1).buffer)),300);
+assert.throws(()=>decode(new DataView(Uint8Array.of(1,44).buffer)));
+console.log('7 integration assertions passed');
