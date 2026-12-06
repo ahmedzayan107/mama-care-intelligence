@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+const {spearman,association}=require('../analytics.js');
+const p=Array.from({length:12},(_,i)=>[i,i]);
+assert.equal(spearman(p).rho,1);
+assert.equal(spearman(p.map(([x,y])=>[x,-y])).rho,-1);
+assert.equal(spearman(p.slice(0,9)).rho,null);
+assert.equal(spearman(p.map(([x])=>[x,1])).rho,null);
+assert.equal(spearman([...p,[null,2],[3,undefined]]).n,12);
+assert.equal(spearman(p.map(([x])=>[Math.floor(x/2),Math.floor(x/2)])).rho,1);
+const rows=Array.from({length:15},(_,i)=>({date:new Date(Date.UTC(2026,0,i+1)).toISOString().slice(0,10),x:i,y:i-1}));
+assert.equal(association(rows,'x','y',1).rho,1);
+assert.equal(association(rows,'x','y',1).n,14);
+assert.equal(association(rows.filter((_,i)=>i!==5),'x','y',1).n,12);
+console.log('All 9 analytics assertions passed');
